@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Variables</title>
+  </head>
+  <body>
+    <!--Variable -> a container | to store a value |
+    the word -> let is used to create variables
+    ; -> end of the instruction 
+    JavaScript's special feature ->Semicolon insertion -> 
+    means it automatically add semicolon at the end of the instruction
+    but prefer to use semicolon-->
+
+    <p>
+      <button onclick="
+      calculation1 += '1';
+      console.log(calculation1);">1</button>
+
+      <button onclick="
+      calculation1 += '2';
+      console.log(calculation1);">2</button>
+
+      <button onclick="
+      calculation1 += '3';
+      console.log(calculation1);">3</button>
+
+      <button onclick="
+      calculation1 += ' + ';
+      console.log(calculation1);">+</button>
+
+      <button onclick="
+      calculation1 = eval(calculation1);
+      console.log(calculation1);
+      ">=</button>
+    </p>
+    <script>
+      let calculation1 = '';
+      console.log(calculation1);
+
+
+
+
+      // let variable1 = 3;
+  //keyword var name = value;
+      // console.log(variable1);
+
+      // const calculation = 2 + 2;
+      // console.log(calculation); //4
+      // console.log(calculation + 2); // 4 + 2
+
+      // const result = calculation + 2;
+      // console.log(result);
+
+      // const message = 'hello';
+      // console.log(message); console.log(';');
+      /* variable name rules:
+           let can't use but let1 let2 -> accepted
+           can't a number
+           can't use special char EXCEPT : $ _
+            ---Eg: let $name = 3; , let _name = 3;---
+          
+        In order to REASSIGN the value just take the let keyword
+        we can reassign the same variable as many times we want
+      */
+     /*
+      3 WAYS TO CREATE VARIABLES
+      1)let -> if we have to change the variable
+      2)const -> we cannot change the value. it will be constant.
+                it is best practice to use const by default
+      3)var-> original way to create variables (var->variable |not used by current js|)
+     */
+      // variable1 = 5;
+      // console.log(variable1);
+
+      // variable1 = variable1 + 1; // 5 + 1 = 6
+      // console.log(variable1);
+
+      // var variable3 = 3;
+      
+      // console.log(typeof 3);
+      // console.log(typeof variable3);
+      // console.log(typeof message);
+
+      
+    </script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Functions</title>
+  </head>
+  <body>
+    <script>
+      /* function function1() {
+         console.log('hello');
+         console.log(2+2);
+       } 
+       function1();
+       function1();*/
+
+      function calculateTax(cost, taxPercent=0.1)//default
+      {
+        //console.log(taxPercent);// undefined for 5000
+        console.log(cost * taxPercent);//NaN
+      }
+      calculateTax(2000,0.2);
+      calculateTax(5000); // passing a value(argument)
+      /*
+        if we provide a default value as taxPerson = 0.1 then for 
+        5000 it will take taxPercent as 0.1 
+        for 2000 it will take their respective argument
+      */
+    </script>
+  </body>
+</html>

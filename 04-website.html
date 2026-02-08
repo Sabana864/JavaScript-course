@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>HTML CSS Review</title>
+    <style>
+      .red-button
+      {
+        background-color: red;
+        color:white;
+        border:none;
+      }
+      .yellow-button
+      {
+        background-color: yellow;
+        /* 
+         ---THIS IS A COMMENT IN CSS---
+        color:white;
+        border:none; 
+        to short the line -> Search wrap in Settings 
+        for line wrap instead of scrolling horizontally
+        */
+      }
+    </style>
+  </head>
+  <body>
+    <button title="Good job" class="red-button" onclick="
+       alert('Good job!');      
+      ">
+      hello
+      <!--This is a Comment in HTML-->
+    </button>
+    <p>
+      paragraph of 
+      <button class="yellow-button">hello</button> 
+      text
+    </p>
+    <hr>
+    <h2>Practice</h2>
+    <p>Adults Plain Cotton T-Shirt</p>
+    <p>Price: $7.99</p>
+    <button style="background-color: yellow;" 
+    onclick="
+            alert('Added');
+    ">
+      Add to cart
+    </button>
+    <button style="background-color: orange;"
+    onclick="
+           console.log('Loading...');
+           alert('Purchased')  
+    ">
+      Buy now
+    </button>
+    <script>
+      //This is a Single-Line Comment.
+      //This code creates a popup.
+      // alert('hello');
+      /* 
+        Multi-
+        Line 
+        Comments
+      */
+     console.log(2 + 2);
+     console.log('some' + 'text')
+    </script>
+  </body>
+</html>

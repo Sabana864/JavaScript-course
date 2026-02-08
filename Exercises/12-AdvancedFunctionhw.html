@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Advanced Functions</title>
+</head>
+<body>
+  <button class="js-button" onclick="update()">
+    Start
+  </button>
+  <br>
+  <br>
+  <button class="js-button2" onclick="change()">
+    Start
+  </button>
+  <br>
+  <br>
+  <button onclick="
+  message++;
+  ">Add</button>
+  <button onclick="
+  message--;
+  ">Remove</button>
+  <script>
+
+    let message = 2;
+
+    setInterval(function()
+  {
+    if(document.title==='Advanced Functions')
+     {
+      document.title=`(${message}) New messages`;
+     }
+     else{
+      document.title='Advanced Functions';
+     }
+  },1000)
+
+
+    const add = function()
+    {
+      console.log(2+3);
+    };
+    add();
+    add();
+
+    function runtwice(fun)
+    {
+      fun();
+      fun();
+    }
+
+    runtwice(function()
+  {
+    console.log('12b');
+  })
+
+  runtwice(add);
+
+  function update()
+  {
+    const button = document.querySelector('.js-button');
+
+    setTimeout(function()
+  {
+    button.innerHTML = 'Finished';
+  },1000);
+  }
+
+   function change()
+   {
+    const button = document.querySelector('.js-button2');
+
+    button.innerHTML = 'Loading...';
+
+    setTimeout(function()
+  {
+    button.innerHTML = 'Finished';
+  },2000);
+   }
+
+
+
+
+  </script>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Booleans</title>
+    <!--Two boolean values -> true , false
+    Syntax :
+     -->
+  </head>
+  <body>
+    <h3>HEADS AND TAILS</h3>
+    <button
+    onclick="
+      playGame('heads');
+    ">heads</button>
+
+    <button
+    onclick="
+      playGame('tails');
+    ">tails</button>
+
+    <p class="js-move"></p>
+    <p class="js-score"></p>
+    <p class="js-res"></p>
+
+    <button onclick="
+    score.Wins = 0;
+    score.loss = 0;
+    localStorage.removeItem('score');
+    updateScore();
+    ">
+    Reset Score</button>
+    <script>
+    let score = JSON.parse(localStorage.getItem('score')) ||
+    {
+      Wins:0,
+      loss:0
+    };
+
+      updateScore()
+      function playGame(playerMove)
+      {
+        const compMove = compGuess();
+
+        let res = '';
+        if(playerMove === 'heads')
+        {
+           if(compMove === 'heads')
+           {
+            res = 'You win.';
+           }
+           else if(compMove === 'tails')
+           {
+            res = 'You lose.'
+           }
+        }
+        else if(playerMove === 'tails')
+        {
+           if(compMove === 'tails')
+           {
+            res = 'You win.';
+           }
+           else if(compMove === 'heads')
+           {
+            res = 'You lose.'
+           }
+        }
+
+        if(res === 'You win.')
+        {
+          score.Wins+=1;
+        }
+        else if(res === 'You lose.')
+        {
+          score.loss+=1;
+        }
+        localStorage.setItem('score',JSON.stringify(score));
+
+
+        updateScore();
+        document.querySelector('.js-res')
+        .innerHTML = res;
+
+        document.querySelector('.js-move')
+        .innerHTML = `You picked ${playerMove}. Computer picked ${compMove}`;
+
+        //alert(`You picked ${playerMove}. Computer picked ${compMove}.${res} Wins: ${score.Wins}, Losses: ${score.loss}`);
+      }
+
+
+      function updateScore()
+      {
+        document.querySelector('.js-score')
+        .innerHTML = `Wins: ${score.Wins}, Losses: ${score.loss}`;
+      }
+      function compGuess()
+      {
+        let randomNumber = Math.random();
+
+        let compGuess = '';
+        if(randomNumber >= 0 && randomNumber<0.5)
+        {
+          compGuess = 'heads';
+          console.log(compGuess);
+        }
+        else if(randomNumber>=0.5 && randomNumber<1)
+        {
+          compGuess = 'tails';
+          console.log(compGuess);
+        }
+        
+        return compGuess;
+      }
+      //   console.log(3<5); // true
+    //   console.log(3>5); //false
+    //   console.log(typeof true); //boolean
+
+    // if (false) // true
+    // {
+    //   console.log('hello'); // it will execute
+    // }
+    // else{
+    //   console.log('hi/else'); // otherwise it will work
+    // }
+
+    // const age = 15;
+    // if (age >= 16)
+    // {
+    //    console.log('You can drive');
+    // }
+    // else
+    //   console.log('You cannot drive');
+
+    //AND OPERATOR
+    // console.log(true && true); // true 
+    // console.log(true && false); // false
+
+    // console.log(0.2 >= 0 && 0.2<1/2); // true
+
+    // //OR OPERATOR
+    // console.log(true || false); // true
+
+    // //NOT OPERATOR
+    // console.log(!true); // false
+
+    // //Truthy and Falsy values
+
+    // if(5) 
+    // {
+    //   console.log(`Truthy`); // execute
+    // }
+   
+    // if(0)
+    // {
+    //  console.log(`Falsy`); // not execute
+    // }
+    // /* FALSY VALUES -> false , 0 , ' ' , NaN , undefined , null*/
+    // const cartQuantity = 5;
+    // if(cartQuantity)
+    // {
+    //   console.log(`cart has products`);
+    // }
+    // else{
+    //   console.log(`cart does not have products`);
+    // }
+
+    // console.log(!0); // true -> Booleans using truthy and falsy
+    // console.log(`text`/4); // NaN
+
+    // let variable1; // We cannot declare it with const unless we defined it 
+    // //that is const variable1 = undefined;
+    // console.log(variable1); // undefined
+
+    //Shortcuts 
+    // const result = true ? `truthy` : 'falsy';
+    // console.log(result);
+
+    // const message  = 5 && `hello`;
+    // console.log(message);
+
+    // const currency = 'EUR' || 'USD';
+    // console.log(currency); // EUR
+
+    // const currency1 = undefined || 'USD';
+    // console.log(currency1);// USD (default)
+
+    //HEAD aND TAIL
+    </script>
+  </body>
+</html>

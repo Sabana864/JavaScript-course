@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercises</title>
+  <style>
+    .toggleButton
+    {
+      background-color: black;
+      color: white;
+      padding:10px 12px;
+      font-size: 15px;
+      border-radius: 5px;
+      margin-right: 10px;
+      cursor: pointer;
+    }
+    .is-toggled
+    {
+      background-color: rgb(202, 201, 201);
+      color:black;
+      border: none;
+      cursor: pointer;
+      padding:10px 12px;
+      font-size: 15px;
+      border-radius: 5px;
+      margin-right: 10px;
+    }
+  </style>
+</head>
+<body>
+  <button onclick="exercise('.js-button1')" class="js-button1 toggleButton">Gaming</button>
+  <button onclick="exercise('.js-button2')" class="js-button2 toggleButton">Music</button>
+  <button onclick="exercise('.js-button3')" class="js-button3 toggleButton">Tech</button>
+  <script>
+
+    function exercise(selector)
+    {
+      const buttonElement = document.querySelector(selector);
+      if(!buttonElement.classList.contains('is-toggled'))
+      {
+        turnoff();
+        buttonElement.classList.add('is-toggled');
+      }
+      else{
+        buttonElement.classList.remove('is-toggled');
+      }
+    }
+
+    // function exercise2()
+    // {
+    //   const buttonElement = document.querySelector('.js-button2');
+    //   if(buttonElement.classList.contains('is-toggled'))
+    //   {
+    //     buttonElement.classList.remove('is-toggled');
+    //   }
+    //   else{
+    //     buttonElement.classList.add('is-toggled');
+    //   }
+    // }
+     
+    // function exercise3()
+    // {
+    //   const buttonElement = document.querySelector('.js-button3');
+    //   if(buttonElement.classList.contains('is-toggled'))
+    //   {
+    //     buttonElement.classList.remove('is-toggled');
+    //   }
+    //   else{
+    //     buttonElement.classList.add('is-toggled');
+    //   }
+    // }
+
+    function turnoff()
+    {
+      const pre = document.querySelector('.is-toggled');
+      if(pre)
+    {
+      pre.classList.remove('is-toggled');
+    }
+    }
+  </script>
+</body>
+</html>

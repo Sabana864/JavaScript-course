@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Advanced Functions</title>
+  </head>
+  <body>
+    <button onclick="" class="js-button">Click</button>
+    <script>
+      /*
+      const buttonElement=document.querySelector('.js-button');
+
+      const eventListener = ()=>
+      {
+        console.log('click');
+      }
+      buttonElement.addEventListener('click',eventListener);
+
+      buttonElement.removeEventListener('click',eventListener)
+
+      buttonElement.addEventListener('click',()=>
+      {
+        console.log('click2');//multiple event listeners,we can removeEventListener
+      });
+      */
+      //1.event(what type of interaction we listened for)
+      //function we want to run
+      /*
+      Advantages:
+      Easier to read
+      Hoisting -> it means it does n't require place we write the function 
+      that is either up or down we can call the function that we have written
+      and also it cannot be applied to the function that is declared with the variable
+
+      */
+      /*
+      function greeting()
+      {
+        console.log('hello');
+      }
+      greeting();
+
+      const num = 2;
+      const function1 = function() // anonymous function
+      {
+        console.log('hello2');
+      }
+      console.log(function1);
+
+      console.log(typeof function1); // function
+
+      function1(); // it displays the output of the inside function that is hello2
+
+      const obj1 = 
+      {
+        num:2,
+        fun:function()
+        {
+          console.log('hello3')
+        }
+      }
+      obj1.fun();//hello3
+      //Functions are values
+      function display(param)
+      {
+        console.log(param);
+      }
+      display(2); // 2
+
+      function run(param)
+      {
+        param();
+      }
+      run(
+        function()
+        {
+          console.log('hello4'); // Passing function into another function (callback)
+        }
+      )
+
+      
+      setTimeout()
+      allows us to run a function in the future
+      */
+    
+      /*
+    setTimeout(function() //Asynchronous code because it won't wait for a line to finish before going to the next line
+    {
+      console.log('timeout');
+    },3000);
+    //how long it have to wait to display (a number in milliseconds)
+    //1000 milliseconds = 1 second
+
+    //3000ms = 3s
+    // Doesn;t block any code Eg:Timer in realife
+    console.log("Nextline");
+    //Synchronous code -> will wait for one line to finish before going to the next line
+    setInterval(function()
+  {
+    console.log("Interval");
+  },3000); // Asynchronous (keep running)
+  console.log("Nextline2");
+  
+
+  [
+    'make dishes',
+    'wash dishes',
+    'watch youtube'
+  ].forEach((value,index)=>
+   {
+    if(value=== 'wash dishes')
+   {
+    return; // end this function (same as continue in for loop)
+   }
+    console.log(index);
+    console.log(value);
+   })
+
+    const regularfunction = function(param,param2)
+    {
+      console.log('Hello');
+      return 5;
+    }
+    regularfunction();//regular
+
+    const arrowfunction = (param,param2) =>
+    {
+      console.log('Hello');
+      return 5;
+    }
+    arrowfunction();//arrow
+
+    const oneParam = param =>
+    {
+      console.log(param+1);
+    }
+
+    oneParam(2);
+
+    const oneLine = () => 2+3;// if it have one line it does n't require any {} and return
+    console.log(oneLine());
+    
+    const obj2 = {
+      method: ()=>
+    {
+        //arrow in obj
+    },
+     method()
+     {
+        //regular in objw 
+        // recommended
+     }
+    }*/
+
+    /*Another array methods -> filter(),map();
+    filter()->to remove negative numbers in the array
+              works same as foreach() requires function as well
+    methodology:
+        creates a new array[]
+        return true -> put value in the array -> [1,-3,5]
+        return false -> not put the value in the array => []
+
+    map()->
+    methodology:
+        create a new array[]
+        return value -> value will be added in that array(whatever we return)
+
+    */
+    
+    console.log([1,-3,5].filter((value,index) => 
+    {
+      // if(value>=0)
+      // return true;
+      // else
+      // return false;
+
+      return value>=0;
+    }))
+
+    console.log([1,1,3].map((value,index)=>
+    {
+        return value * 2;//([10,10,10]) [10,10,13]
+    }))
+
+    console.log([1,1,3].map(value=> value * 2))
+    </script>
+  </body>
+</html>

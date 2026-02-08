@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>DOM Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
+    <style>
+      .js-subscribe
+      {
+        background-color: black;
+        color: white;
+        padding-left: 15px;
+        padding-right: 15px;
+        border: none;
+        border-radius: 20px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+        font-weight: bold;
+        cursor: pointer;
+      }
+      .js-subscribe:active
+      {
+        background-color: white;
+        color:black;
+      }
+      .js-calc-button
+      {
+        background-color: green;
+        color: white;
+        border: none;
+        padding : 10px 15px 10px 15px;
+        font-size: 15px;
+      }
+      .js-cost-input
+      {
+        padding : 10px 20px 10px 10px;
+      }
+      .js-cost-input::placeholder
+      {
+        font-size: 15px;
+      }
+      .fontSize
+      {
+        font-size: 17px;
+        font-family: Roboto,Arial;
+      }
+    </style>
+  </head>
+  <body>
+    <p class="fontSize">
+      YouTube Subscribe Button
+    </p>
+    <button onclick="
+     subscribe();
+    " class="js-subscribe">Subscribe</button>
+    <br>
+    <br>
+    <br>
+
+    <p class="fontSize">Amazon Shipping Calculator</p>
+    <p class="fontSize">Orders under $40 = +$10 shipping.</p>
+    <p class="fontSize">Orders over $40 = FREE shipping.</p>
+    <input placeholder="Cost of order" class="js-cost-input" onkeydown="
+     handleCostKeyDown(event)
+    ">
+    <button onclick="
+     calculateTotal();
+    " class="js-calc-button">Calculate</button>
+    <p class="js-tot-cost"></p>
+
+    <script>
+      
+      String(25);// Inbuilt js method
+      console.log('25' - 5); // if a string only contains a number, and (Type coercion(automatic type conversion))
+      //it uses - / * then js will automatically convert the string into number .The ans is 20
+
+      //window->the browser | document->webpage
+      window.document
+      window.console.log('window');
+      /*
+      we don't have to type window. because js will automatically add to it
+      
+      */
+      function handleCostKeyDown(event)
+      {
+        //console.log(event.key)
+        if(event.key === 'Enter')
+        {
+          calculateTotal();
+        }
+      }
+      function calculateTotal()
+      {
+        const inputElement = document.querySelector('.js-cost-input');
+        let cost = Number(inputElement.value);
+        //console.log(typeof cost); value will be string .in order to change it use Number()
+
+        if(cost < 40)
+        {
+          cost += 10;
+          //console.log(cost);
+        }
+
+        document.querySelector('.js-tot-cost')
+        .innerHTML = `$${cost}`;
+      }
+      function subscribe()
+      {
+        const buttonElement = document.querySelector('.js-subscribe');
+     
+        if(buttonElement.innerText === 'Subscribe')
+        {
+            buttonElement.innerHTML = 'Subscribed';
+        }
+        else{
+            buttonElement.innerHTML = 'Subscribe';
+        }
+      }
+    </script>
+  </body>
+</html>

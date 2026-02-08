@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Objects</title>
+  </head>
+  <body>
+    <script>
+      /*const product = {
+        name : 'socks',
+        price : 1090
+      };
+      console.log( typeof product);// object
+      //{
+      //   name : 'socks',
+      //   price : 1090
+      // };
+      console.log(product.name);//socks (Dot notation)
+      console.log(product.price);//1090
+      product.newProperty = true;// we can add to the existing objects
+      console.log(product);
+      delete product.newProperty;
+      console.log(product);
+      
+      const product2 = {
+        name : 'shirt',
+        ['delivery-time'] : '1 day', // brackets optional
+        rating : {
+          stars : 4.5, // nested object
+          count : 87
+        },
+        fun : function function1()
+        {
+          console.log('function inside object');
+        }
+      };
+      console.log(product2['name']);//Bracket notation
+      /*console.log(product2.delivery-time) ->
+      js will think it tries to subtract so there will be error
+      in order to solve such situations we use []
+      console.log(product2['delivery-time']);// will result in undefined and the
+      //after adding to the object the ans is 1 day
+
+      console.log(product2.rating.count);// multiple dot /bracket notation
+      console.log(product2['rating']['count']);
+      product2.fun(); // function inside object
+      //function inside object = method
+
+      console.log(typeof console.log);
+
+      console.log(JSON.stringify(product2));
+
+      const jsonString = JSON.stringify(product2);
+      console.log(JSON.parse(jsonString));*/
+     
+      console.log('hello'.length);// No of characters in a string
+      console.log('hello'.toUpperCase());
+
+      const object1 = {
+        message : 'hello'
+      }
+
+      const object2 = object1; // copy by reference
+
+      object1.message = 'Good Job!';//ref1
+      console.log(object1);
+      console.log(object2);
+      const object3 = {
+        message : 'Good Job!'//ref2
+      }
+      console.log(object1===object3);// compare only reference not values // false
+      console.log(object1===object2);//true
+
+      const object4 = {
+        message : 'Good Job!',
+        price : 664
+      }
+      
+      //const message = object4.message;
+      //shortcut
+      const {message,price} = object4;
+      console.log(message);
+      console.log(price);
+
+      //shorthand property
+
+      const object5 = {
+        message : message //simply message if variable = value
+      }
+      console.log(object5);
+    </script>
+  </body>
+</html>
